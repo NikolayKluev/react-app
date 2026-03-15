@@ -1,10 +1,29 @@
 import logo from './logo.svg';
 import './App.css';
+import dayjs from 'dayjs';
+import axios from 'axios';
+import { useEffect, useState } from 'react';
 
 function App() {
+  const currentDate = dayjs().format('YYYY-MM-DD HH:mm:ss');
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    axios.get('https://jsonplaceholder.typicode.com/posts/1')
+      .then(response => setData(response.data))
+      .catch(error => console.error(error));
+  }, []);
+
   return (
     <div className="App">
       <header className="App-header">
+        <div>
+          <h1>Текущая дата и время:</h1>
+          <p>{currentDate}</p>
+        </div>
+        <div>
+          <h1>Данные из API:</h1>
+          {data ? <pre>{JSON.stringify(data, null, 2)}</pre> :  <p>Загрузка...</p>}
+        </div>
         <img src={logo} className="App-logo" alt="logo" />
         <p>
           Edit <code>src/App.js</code> and save to reload.
