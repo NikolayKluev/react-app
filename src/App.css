@@ -46,3 +46,12 @@ pre {
     transform: rotate(360deg);
   }
 }
+
+
+.app-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    background-color: #f4f4f4;
+}

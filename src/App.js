@@ -2,7 +2,9 @@ import logo from './logo.svg';
 import './App.css';
 import dayjs from 'dayjs';
 import axios from 'axios';
-import { useEffect, useState } from 'react';
+import React, {useRef, useEffect, useState } from 'react';
+import Button from './components/Button';
+import Input from './components/Input';
 
 function App() {
   const currentDate = dayjs().format('YYYY-MM-DD HH:mm:ss');
@@ -12,6 +14,14 @@ function App() {
       .then(response => setData(response.data))
       .catch(error => console.error(error));
   }, []);
+
+  const inputRef = useRef(null);
+
+    const handleClear = () => {
+        if (inputRef.current) {
+            inputRef.current.value = '';
+        }
+    };
 
   return (
     <div className="App">
@@ -23,6 +33,10 @@ function App() {
         <div>
           <h1>Данные из API:</h1>
           {data ? <pre>{JSON.stringify(data, null, 2)}</pre> :  <p>Загрузка...</p>}
+        </div>
+        <div className="app-container">
+            <Input ref={inputRef} placeholder="Введите текст..." />
+            <Button onClick={handleClear} />
         </div>
         <img src={logo} className="App-logo" alt="logo" />
         <p>
