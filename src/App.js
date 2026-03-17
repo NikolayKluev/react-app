@@ -5,6 +5,8 @@ import axios from 'axios';
 import React, {useRef, useEffect, useState } from 'react';
 import Button from './components/Button';
 import Input from './components/Input';
+import Timer from './components/Timer';
+import Counter from './components/Counter';
 
 function App() {
   const currentDate = dayjs().format('YYYY-MM-DD HH:mm:ss');
@@ -37,6 +39,12 @@ function App() {
         <div className="app-container">
             <Input ref={inputRef} placeholder="Введите текст..." />
             <Button onClick={handleClear} />
+        </div>
+        <div>
+          < Counter/>
+        </div>
+        <div>
+          < Timer/>
         </div>
         <img src={logo} className="App-logo" alt="logo" />
         <p>
