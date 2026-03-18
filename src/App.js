@@ -2,28 +2,34 @@ import logo from './logo.svg';
 import './App.css';
 import dayjs from 'dayjs';
 import axios from 'axios';
-import React, {useRef, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Button from './components/Button';
-import Input from './components/Input';
+//import Input from './components/Input';
 import Timer from './components/Timer';
 import Counter from './components/Counter';
 
 function App() {
   const currentDate = dayjs().format('YYYY-MM-DD HH:mm:ss');
   const [data, setData] = useState(null);
+  const [clickCount, setClickCount] = useState(0);
+
   useEffect(() => {
     axios.get('https://jsonplaceholder.typicode.com/posts/1')
       .then(response => setData(response.data))
       .catch(error => console.error(error));
   }, []);
 
-  const inputRef = useRef(null);
+  //const inputRef = useRef(null);
 
-    const handleClear = () => {
-        if (inputRef.current) {
-            inputRef.current.value = '';
-        }
-    };
+  // const handleClear = () => {
+  //   if (inputRef.current) {
+  //     inputRef.current.value = '';
+  //   }
+  // };
+
+  const handleButtonClick = () => {
+    setClickCount(clickCount + 1);
+  };
 
   return (
     <div className="App">
@@ -34,17 +40,17 @@ function App() {
         </div>
         <div>
           <h1>Данные из API:</h1>
-          {data ? <pre>{JSON.stringify(data, null, 2)}</pre> :  <p>Загрузка...</p>}
+          {data ? <pre>{JSON.stringify(data, null, 2)}</pre> : <p>Загрузка...</p>}
         </div>
-        <div className="app-container">
-            <Input ref={inputRef} placeholder="Введите текст..." />
-            <Button onClick={handleClear} />
-        </div>
-        <div>
-          < Counter/>
+        <div className="app-container"  style={{backgroundColor: clickCount % 2 === 0 ? '#f4f4f4' : '#ffebcd'}}>
+          {/* <Input ref={inputRef} placeholder="Введите текст..." /> */}
+          <Button onClick={handleButtonClick} />
         </div>
         <div>
-          < Timer/>
+          < Counter />
+        </div>
+        <div>
+          < Timer />
         </div>
         <img src={logo} className="App-logo" alt="logo" />
         <p>
